@@ -11,6 +11,7 @@ import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import ConvexClientProvider from './ConvexClientProvider'
 import { dark } from "@clerk/themes";
+import { Toaster } from 'sonner'
 
 export const metadata: Metadata = {
   title: 'Clerk Next.js Quickstart',
@@ -44,6 +45,7 @@ export default function RootLayout({
             </SignedIn>
           </header>
           {children}
+          <Toaster position="top-right" richColors />
           </ThemeProvider>
         </body>
       </html>

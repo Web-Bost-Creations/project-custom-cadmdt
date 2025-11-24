@@ -6,20 +6,12 @@ export const syncCurrentUser = mutation({
   handler: async (ctx, args) => {
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) {
-      console.log("no identity found");
-      return null;
+      throw new Error("Unauthorized");
     }
-
-    // For Clerk, subject is the Clerk user ID (e.g. "user_2abcDEFgHiJKLm")
-    console.log(args.discordId);
     const clerkId = identity.subject;
-    const username =
-      identity.name ||
-      identity.nickname ||
-      (identity.email ? identity.email.split("@")[0] : undefined) ||
-      "User";
+    const username = identity.name ?? identity.nickname ?? identity.email?.split("@")[0] ?? "User";
     const email = identity.email ?? undefined;
-    const avatarUrl = (identity as any).pictureUrl ?? undefined;
+    const avatarUrl = identity.pictureUrl ?? undefined;
 
     const existing = await ctx.db
       .query("users")
